@@ -261,7 +261,7 @@ const EX=[['Карьера по годам',"SELECT company, position, started, 
 $('#ex').innerHTML='<option value="">Examples…</option>'+EX.map(([n],i)=>`<option value="${i}">${esc(T(n))}</option>`).join('');
 $('#ex').addEventListener('change',e=>{const i=e.target.value;if(i==='')return;setSQL(EX[i][1]);exec(EX[i][1]);e.target.value=''});
 const th=$('#theme');const setTh=v=>{document.body.className=v;th.value=v;try{localStorage.setItem('cvsql-theme',v)}catch(_){}};
-th.addEventListener('change',()=>setTh(th.value));try{const v=localStorage.getItem('cvsql-theme');if(v)setTh(v)}catch(_){}
+th.addEventListener('change',()=>setTh(th.value));try{const p=new URLSearchParams(location.search).get('theme'),v=p&&th.querySelector(`option[value="t-${p}"]`)?'t-'+p:localStorage.getItem('cvsql-theme');if(v)setTh(v)}catch(_){}
 $('#tgl').addEventListener('click',()=>$('#side').classList.toggle('open'));
 // ---------- boot
 const intro=`-- ${T('Резюме — Габдулла Ермекбаев · GabYer')}\n-- Data Engineer · Database Developer · Astana\n-- ${T('Ctrl+Enter или Run. Таблицы слева, готовые запросы в Examples.')}\n\nSELECT company, position, started, ended\nFROM career\nORDER BY started DESC;`;
