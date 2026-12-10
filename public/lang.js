@@ -145,9 +145,11 @@ if(l!=='ru'){
 const nav=document.querySelector('header nav');if(nav){const s=document.createElement('span');s.className='lng';s.setAttribute('role','group');s.setAttribute('aria-label','Language');
   s.innerHTML=LS.map(x=>`<a href="?lang=${x}" data-l="${x}"${x===l?' aria-current="true"':''}>${x.toUpperCase()}</a>`).join('');
   s.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();try{localStorage.setItem('lang',a.dataset.l)}catch(_){}
-    const u=new URL(location.href);u.searchParams.set('lang',a.dataset.l);location.href=u.toString()});
+    try{sessionStorage.setItem('gy-scroll',String(scrollY))}catch(_){}const u=new URL(location.href);u.searchParams.set('lang',a.dataset.l);u.hash='';location.href=u.toString()});
   nav.append(s)}
 // keep ?lang when moving between our own pages
 if(l!=='ru')document.querySelectorAll('a[href^="/"]').forEach(a=>{const u=new URL(a.href,location.href);u.searchParams.set('lang',l);a.href=u.pathname+u.search+u.hash});
+// restore scroll position after a language switch
+try{const s=sessionStorage.getItem('gy-scroll');if(s!==null){sessionStorage.removeItem('gy-scroll');if('scrollRestoration'in history)history.scrollRestoration='manual';const y=+s,go=()=>scrollTo({top:y,behavior:'instant'});go();addEventListener('load',()=>{go();setTimeout(go,60)})}}catch(_){}
 document.documentElement.classList.remove('i18n-wait');
 })();
