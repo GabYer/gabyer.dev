@@ -116,6 +116,11 @@ const D={
 "Казахский — родной":["Kazakh — native","Қазақ тілі — ана тілі"],
 "Русский — C2":["Russian — C2","Орыс тілі — C2"],
 "English — B1":["English — B1","Ағылшын тілі — B1"],
+"Ctrl+Enter или Run. Таблицы слева, готовые запросы в Examples.":["Ctrl+Enter or Run. Tables on the left, ready-made queries in Examples.","Ctrl+Enter немесе Run. Кестелер сол жақта, дайын сұраулар Examples ішінде."],
+"Карьера по годам":["Career by year","Жылдар бойынша мансап"],"Где был PostgreSQL":["Where PostgreSQL was used","PostgreSQL қай жерде болды"],"Текущая работа":["Current job","Қазіргі жұмыс"],"Образование":["Education","Білім"],"Навыки: базы данных":["Skills: databases","Дағдылар: дерекқорлар"],"Свои проекты.":["Side projects.","Жеке жобалар."],"Коротко в цифрах":["In numbers","Қысқаша сандармен"],"Список таблиц":["List tables","Кестелер тізімі"],"План запроса":["Query plan","Сұрау жоспары"],"Попробуй удалить опыт":["Try to delete experience","Тәжірибені өшіріп көр"],"Связаться":["Contact","Байланысу"],
+"cv.sql — Габдулла Ермекбаев · GabYer":["cv.sql — Gabdulla Yermekbayev · GabYer","cv.sql — Габдулла Ермекбаев · GabYer"],
+"cv.sql — gabyer@cv [localhost:5432] — Ермекбаев Габдулла":["cv.sql — gabyer@cv [localhost:5432] — Yermekbayev Gabdulla","cv.sql — gabyer@cv [localhost:5432] — Ермекбаев Габдулла"],
+"Резюме Габдуллы Ермекбаева в виде SQL-клиента: дерево объектов, редактор запросов и таблицы с опытом.":["Gabdulla Yermekbayev's CV as a SQL client: object tree, query editor and tables with experience.","Габдулла Ермекбаевтың түйіндемесі SQL-клиент түрінде: объектілер ағашы, сұрау редакторы және тәжірибе кестелері."],
 // station labels / short names
 "КазНТУ":["KazNTU","ҚазҰТУ"],"университет":["university","университет"],
 "МАБ":["IAB","ХБА"],"второе высшее":["second degree","екінші жоғары білім"],

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ru"><head><script>try{var q=new URLSearchParams(location.search).get("lang"),l=q||localStorage.getItem("lang")||((navigator.language||"").slice(0,2)=="kk"?"kz":/^(ru|uk|be)/.test(navigator.language||"ru")?"ru":"en");if(l!="ru"){document.documentElement.classList.add("i18n-wait");setTimeout(function(){document.documentElement.classList.remove("i18n-wait")},1500)}}catch(e){}</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cv.sql — Габдулла Ермекбаев · GabYer</title>
+<meta name="description" content="Резюме Габдуллы Ермекбаева в виде SQL-клиента: дерево объектов, редактор запросов и таблицы с опытом.">
+<link rel="icon" href="/icon.svg">
+<style>
+:root{--blue:#2447ff}
+/* themes: values only, no third-party branding */
+.t-light{--bg:#f3f3f3;--panel:#fff;--panel2:#f7f7f7;--line:#d6d6d6;--tx:#1e1e1e;--mut:#6d6d6d;--sel:#cfe0ff;--acc:#2f6fd6;--bar:#e9e9e9;--title:#dcdcdc;--kw:#0033b3;--str:#067d17;--num:#1750eb;--com:#8c8c8c;--fn:#00627a;--null:#a0a0a0;--gutter:#f0f0f0;--hl:#fffbe0;--err:#c62828}
+.t-dark{--bg:#1e1f22;--panel:#2b2d30;--panel2:#26282b;--line:#393b40;--tx:#dfe1e5;--mut:#8b8e94;--sel:#2e436e;--acc:#3574f0;--bar:#2b2d30;--title:#1e1f22;--kw:#cf8e6d;--str:#6aab73;--num:#2aacb8;--com:#7a7e85;--fn:#56a8f5;--null:#6f737a;--gutter:#1e1f22;--hl:#26282e;--err:#f75464}
+.t-blue{--bg:#eef2f7;--panel:#fff;--panel2:#f5f8fb;--line:#cfd8e3;--tx:#222b36;--mut:#66758a;--sel:#d6e6fa;--acc:#326690;--bar:#326690;--title:#2a5677;--kw:#7a3e9d;--str:#2b7a3d;--num:#b05a00;--com:#8a97a8;--fn:#326690;--null:#9aa6b6;--gutter:#f3f6fa;--hl:#fff8d6;--err:#c0392b}
+.t-classic{--bg:#ececec;--panel:#fff;--panel2:#f4f4f4;--line:#c8c8c8;--tx:#1a1a1a;--mut:#666;--sel:#c9dcf2;--acc:#c74634;--bar:#dcdcdc;--title:#c8c8c8;--kw:#0000c8;--str:#c00000;--num:#098658;--com:#3f7f5f;--fn:#7f0055;--null:#999;--gutter:#ededed;--hl:#e8f2fe;--err:#c00}
+*{box-sizing:border-box}html,body{margin:0;height:100%}
+.i18n-wait body{visibility:hidden}
+body{background:var(--bg);color:var(--tx);font:13px/1.4 -apple-system,"Segoe UI",Inter,Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.mono,.ed,.grid,.out,.tree{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+a{color:var(--acc)}
+.titlebar{display:flex;align-items:center;gap:10px;height:34px;padding:0 12px;background:var(--title);color:var(--tx);border-bottom:1px solid var(--line);font-size:12px;flex:none}
+.t-blue .titlebar,.t-blue .menubar{color:#fff}.t-blue .menubar{background:var(--bar)}
+.dots{display:flex;gap:6px}.dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.titlebar .ttl{flex:1;text-align:center;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.titlebar a{color:inherit;text-decoration:none;opacity:.8}.titlebar a:hover{opacity:1}
+.titlebar .gy{font-weight:800;letter-spacing:-.03em}.titlebar .gy::after{content:"";display:inline-block;width:6px;height:6px;background:var(--blue);margin-left:3px}
+.menubar{display:flex;gap:2px;align-items:center;padding:0 6px;height:28px;background:var(--bar);border-bottom:1px solid var(--line);flex:none;font-size:12.5px}
+.menubar span{padding:4px 8px;border-radius:4px;opacity:.85}
+.menubar .sp{flex:1}
+.toolbar{display:flex;gap:6px;align-items:center;padding:5px 8px;background:var(--panel2);border-bottom:1px solid var(--line);flex:none;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border:1px solid var(--line);background:var(--panel);color:var(--tx);border-radius:4px;font:inherit;font-size:12px;cursor:pointer}
+.btn:hover{border-color:var(--acc)}.btn.run{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn svg{width:12px;height:12px;fill:currentColor}
+.sel{height:26px;border:1px solid var(--line);background:var(--panel);color:var(--tx);border-radius:4px;font:inherit;font-size:12px;padding:0 6px}
+.conn{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);margin-left:auto}
+.conn b{color:var(--tx);font-weight:600}.ok{width:8px;height:8px;border-radius:50%;background:#2ec27e;display:inline-block}
+.lng{display:flex;gap:2px}.lng a{font:11px/1 ui-monospace,monospace;color:var(--mut);padding:5px 6px;text-decoration:none;border-radius:3px}.lng a[aria-current]{background:var(--blue);color:#fff}
+.work{flex:1;display:grid;grid-template-columns:260px minmax(0,1fr);min-height:0;min-width:0}
+.side{background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.side h6{margin:0;padding:8px 10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.tree{overflow:auto;padding:6px 0;font-size:12.5px;flex:1}
+.tree ul{list-style:none;margin:0;padding:0 0 0 14px}.tree>ul{padding-left:4px}
+.tree li>div{display:flex;align-items:center;gap:6px;padding:2px 6px;border-radius:3px;cursor:default;white-space:nowrap}
+.tree li>div:hover{background:var(--hl)}.tree li>div.on{background:var(--sel)}
+.tree .tw{width:10px;color:var(--mut);font-size:9px;cursor:pointer;flex:none;text-align:center}
+.tree .ic{width:14px;height:14px;flex:none;border-radius:2px;display:inline-grid;place-items:center;font-size:9px;font-weight:700;color:#fff}
+.ic.db{background:#336791}.ic.sc{background:#8e6bbf}.ic.tb{background:#3d8fd1}.ic.vw{background:#2ea37d}.ic.fn{background:#d18a3d}.ic.cl{background:transparent;color:var(--mut);border:1px solid var(--line);font-weight:400}.ic.fd{background:#c9a227}
+.tree .cnt{color:var(--mut);font-size:11px;margin-left:auto}
+.tree li.closed>ul{display:none}
+.tree .tbl>div{cursor:pointer}
+.main{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(120px,38%) 1fr auto;min-height:0;min-width:0}
+.tabs{display:flex;background:var(--panel2);border-bottom:1px solid var(--line);overflow-x:auto}
+.tab{padding:7px 14px;font-size:12px;border-right:1px solid var(--line);color:var(--mut);white-space:nowrap;cursor:pointer;background:none;border-top:0;border-left:0;border-bottom:0;font-family:inherit}
+.tab.on{color:var(--tx);background:var(--panel);box-shadow:inset 0 2px 0 var(--acc)}
+.edwrap{position:relative;display:flex;background:var(--panel);min-height:0;overflow:hidden;border-bottom:1px solid var(--line)}
+.gut{width:44px;flex:none;background:var(--gutter);color:var(--mut);text-align:right;padding:10px 8px 10px 0;font:12.5px/20px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;user-select:none;overflow:hidden;white-space:pre;border-right:1px solid var(--line)}
+.ed{position:relative;flex:1;min-width:0}
+.ed pre,.ed textarea{position:absolute;inset:0;margin:0;padding:10px 12px;font:12.5px/20px "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:auto;tab-size:2;border:0}
+.ed pre{pointer-events:none;color:var(--tx)}
+.ed textarea{background:transparent;color:transparent;caret-color:var(--tx);resize:none;outline:none}
+.ed textarea::selection{background:var(--sel);color:transparent}
+.k{color:var(--kw);font-weight:600}.s{color:var(--str)}.n{color:var(--num)}.c{color:var(--com);font-style:italic}.f{color:var(--fn)}
+.res{display:flex;flex-direction:column;min-height:0;background:var(--panel)}
+.rtabs{display:flex;align-items:center;background:var(--panel2);border-bottom:1px solid var(--line)}
+.rtabs .meta{margin-left:auto;padding:0 10px;color:var(--mut);font-size:11.5px;white-space:nowrap}
+.pane{flex:1;min-height:0;overflow:auto;display:none}.pane.on{display:flex}
+.gridwrap{flex:1;overflow:auto;min-width:0}
+table.grid{border-collapse:separate;border-spacing:0;font-size:12px;min-width:100%}
+.grid th,.grid td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 10px;text-align:left;white-space:nowrap;max-width:420px;overflow:hidden;text-overflow:ellipsis}
+.grid th{position:sticky;top:0;background:var(--panel2);font-weight:600;z-index:1}
+.grid th small{display:block;font-weight:400;color:var(--mut);font-size:10.5px}
+.grid td.rn,.grid th.rn{background:var(--gutter);color:var(--mut);text-align:right;width:1%;position:sticky;left:0}
+.grid tbody tr{cursor:pointer}.grid tbody tr:hover td{background:var(--hl)}.grid tbody tr.on td{background:var(--sel)}
+.grid .nul{color:var(--null);font-style:italic}.grid .arr{color:var(--mut)}.grid .num{text-align:right;color:var(--num)}
+.rec{width:min(420px,40%);border-left:1px solid var(--line);overflow:auto;padding:12px 14px;display:none;background:var(--panel)}
+.rec.on{display:block}.rec h5{margin:0 0 8px;font-size:12px;color:var(--mut);display:flex;justify-content:space-between}
+.rec .kv{margin:0 0 10px}.rec .kv dt{font:11px ui-monospace,monospace;color:var(--mut)}.rec .kv dd{margin:2px 0 0;white-space:pre-wrap}
+.rec ul{margin:2px 0 0;padding-left:16px}.rec li{margin:3px 0}.rec li::marker{color:var(--acc)}
+.rec .x{cursor:pointer;border:0;background:none;color:var(--mut);font-size:14px}
+.out{padding:10px 14px;white-space:pre-wrap;font-size:12px;flex:1}
+.out .e{color:var(--err)}.out .m{color:var(--mut)}
+.status{display:flex;gap:16px;align-items:center;height:24px;padding:0 10px;font-size:11.5px;color:var(--mut);background:var(--panel2);border-top:1px solid var(--line);white-space:nowrap;overflow:hidden}
+.status .r{margin-left:auto;display:flex;gap:16px}
+.hire{cursor:pointer}
+.menu-toggle{display:none}
+@media(max-width:820px){
+ .work{grid-template-columns:1fr}.side{position:fixed;z-index:30;top:0;bottom:0;left:0;width:82%;max-width:300px;transform:translateX(-102%);transition:transform .25s;box-shadow:0 0 40px rgba(0,0,0,.35)}
+ .side.open{transform:none}.menu-toggle{display:inline-flex}.menubar{display:none}.conn .cn{display:none}
+ .rec{position:fixed;z-index:31;right:0;top:0;bottom:0;width:88%;box-shadow:0 0 40px rgba(0,0,0,.35)}
+ .status .hide-m{display:none}.main{grid-template-rows:auto minmax(150px,34%) 1fr auto}
+}
+@media(prefers-reduced-motion:reduce){.side{transition:none}}
+</style></head>
+<body class="t-light">
+<div class="titlebar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><a class="gy" href="/">GabYer</a><span class="ttl mono">cv.sql — gabyer@cv [localhost:5432] — Ермекбаев Габдулла</span><a href="/cv/">← CV</a></div>
+<div class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span>Navigate</span><span>Query</span><span>Database</span><span>Tools</span><span>Window</span><span>Help</span><span class="sp"></span></div>
+<div class="toolbar">
+ <button class="btn menu-toggle" id="tgl" aria-label="Objects">☰</button>
+ <button class="btn run" id="run" title="Execute (Ctrl+Enter)"><svg viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg>Run</button>
+ <button class="btn" id="explain" title="Explain plan">Explain</button>
+ <select class="sel" id="ex" aria-label="Examples"><option value="">Examples…</option></select>
+ <select class="sel" id="theme" aria-label="Theme"><option value="t-light">Theme: Light</option><option value="t-dark">Theme: Dark</option><option value="t-blue">Theme: Blue</option><option value="t-classic">Theme: Classic</option></select>
+ <span class="conn"><span class="ok"></span><span class="cn">connected:</span><b class="mono">gabyer@cv</b><span class="cn mono">PostgreSQL 17</span></span>
+ <header style="display:contents"><nav></nav></header>
+</div>
+<div class="work">
+ <aside class="side" id="side"><h6><span>Database Navigator</span><span class="mono">⟳</span></h6><div class="tree" id="tree"></div></aside>
+ <section class="main">
+  <div class="tabs"><button class="tab on">cv.sql</button><button class="tab" id="tabhint" disabled>Ctrl+Enter — run</button></div>
+  <div class="edwrap"><div class="gut" id="gut">1</div><div class="ed"><pre id="hl" aria-hidden="true"></pre><textarea id="sql" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="SQL editor"></textarea></div></div>
+  <div class="res">
+   <div class="rtabs"><button class="tab on" data-p="grid">Result</button><button class="tab" data-p="out">Output</button><span class="meta mono" id="meta"></span></div>
+   <div class="pane on" id="p-grid"><div class="gridwrap" id="gw"></div><div class="rec" id="rec"></div></div>
+   <div class="pane" id="p-out"><div class="out" id="out"></div></div>
+  </div>
+  <div class="status mono"><span id="st">Ready</span><span class="r"><span class="hide-m">UTF8</span><span class="hide-m">read-only</span><span id="pos">Ln 1, Col 1</span></span></div>
+ </section>
+</div>
+<script src="/lang.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),T=window.__t||(s=>s);
+const MON={'янв':1,'фев':2,'мар':3,'апр':4,'май':5,'июн':6,'июл':7,'авг':8,'сен':9,'окт':10,'ноя':11,'дек':12};
+const ym=s=>{s=(s||'').trim();if(!s||/н\.\s*в\./.test(s))return null;const m=s.match(/([а-я]{3})\s+(\d{4})/);if(m)return m[2]+'-'+String(MON[m[1]]).padStart(2,'0');const y=s.match(/\d{4}/);return y?y[0]:null};
+const DB={};let ready=false;
+// ---------- load data from /cv (single source of truth)
+async function load(){
+ const html=await (await fetch('/cv/',{cache:'no-cache'})).text();const d=new DOMParser().parseFromString(html,'text/html');
+ const edu=[],car=[];let ei=0,ci=0;
+ d.querySelectorAll('.items .item').forEach(it=>{const w=it.querySelector('.when').firstChild.textContent,[a,b]=w.split('—'),
+  lis=[...it.querySelectorAll('ul li')].map(x=>T(x.textContent.trim())),tags=[...it.querySelectorAll('.tags span')].map(x=>x.textContent.trim());
+  const h=T(it.querySelector('h3').textContent.trim()),co=T(it.querySelector('.co').textContent.trim());
+  if(it.querySelector('.kind.edu'))edu.push({id:++ei,year_from:+(ym(a)||0)||null,year_to:+(ym(b)||0)||null,institution:co,degree:h,field:lis[0]||null});
+  else car.push({id:++ci,started:ym(a),ended:ym(b),company:T(it.dataset.s),position:h,organization:co,domain:T(it.dataset.label),stack:tags,achievements:lis});
+ });
+ const sk=[],lang=[];let si=0;
+ d.querySelectorAll('#skills .skills>div').forEach(g=>{const cat=T(g.querySelector('h4').textContent.trim());g.querySelectorAll('li').forEach(li=>{const t=li.textContent.trim();
+  if(/—/.test(t)){lang.push({language:T(t).split('—')[0].trim(),level:T(t).split('—')[1].trim()})}else sk.push({id:++si,category:cat,skill:t})})});
+ const pr=[...d.querySelectorAll('.proj a')].map((a,i)=>({id:i+1,name:a.querySelector('h3').textContent.trim(),kind:a.querySelector('.eyebrow').textContent.trim(),description:T(a.querySelector('p').textContent.trim()),stack:[...a.querySelectorAll('.tags span')].map(x=>x.textContent.trim()),url:a.href}));
+ const facts=[...d.querySelectorAll('.facts>div')].filter(x=>x.querySelector('b')).map(x=>({metric:T(x.textContent.replace(x.querySelector('b').textContent,'').trim()),value:x.querySelector('b').textContent.trim()}));
+ DB.education={cols:{id:'int4',year_from:'int4',year_to:'int4',institution:'text',degree:'text',field:'text'},rows:edu};
+ DB.career={cols:{id:'int4',started:'date',ended:'date',company:'text',position:'text',organization:'text',domain:'text',stack:'text[]',achievements:'text[]'},rows:car};
+ DB.skills={cols:{id:'int4',category:'text',skill:'text'},rows:sk};
+ DB.languages={cols:{language:'text',level:'text'},rows:lang};
+ DB.projects={cols:{id:'int4',name:'text',kind:'text',description:'text',stack:'text[]',url:'text'},rows:pr};
+ DB.contacts={cols:{type:'text',value:'text'},rows:[{type:'site',value:'https://gabyer.dev'},{type:'github',value:'https://github.com/GabYer'},{type:'portfolio',value:'https://portfolio.gabyer.dev'},{type:'email',value:'SELECT fn_hire_me();'},{type:'city',value:'Astana, Kazakhstan'}]};
+ DB.v_summary={view:true,cols:{metric:'text',value:'text'},rows:facts};
+ ready=true;
+}
+// ---------- tree
+function tree(){
+ const t=(n,ic,lab,kids,cls,cnt)=>`<li class="${cls||''}"><div ${n?`data-t="${n}"`:''}><span class="tw">${kids?'▾':''}</span><span class="ic ${ic}">${{db:'',sc:'',tb:'',vw:'',fn:'ƒ',cl:'',fd:''}[ic]}</span><span>${lab}</span>${cnt!=null?`<span class="cnt">${cnt}</span>`:''}</div>${kids?`<ul>${kids}</ul>`:''}</li>`;
+ const cols=n=>Object.entries(DB[n].cols).map(([c,ty])=>t(null,'cl',`${c} <span style="color:var(--mut)">${ty}</span>`)).join('');
+ const tbl=n=>t(n,'tb',n,cols(n),'tbl closed',DB[n].rows.length);
+ $('#tree').innerHTML='<ul>'+t(null,'db','gabyer.dev <span style="color:var(--mut)">PostgreSQL 17</span>',
+  t(null,'fd','Databases',t(null,'db','cv',t(null,'fd','Schemas',t(null,'sc','public',
+   t(null,'fd','Tables',['education','career','skills','projects','languages','contacts'].map(tbl).join(''),'',6)+
+   t(null,'fd','Views',t('v_summary','vw','v_summary',cols('v_summary'),'tbl closed',DB.v_summary.rows.length),'',1)+
+   t(null,'fd','Functions',t('fn','fn','fn_hire_me() → text',null,'tbl'),'',1)
+  )))))+'</ul>';
+ $('#tree').addEventListener('click',e=>{const row=e.target.closest('li>div');if(!row)return;const li=row.parentElement;
+  if(e.target.classList.contains('tw')&&li.querySelector('ul')){li.classList.toggle('closed');e.target.textContent=li.classList.contains('closed')?'▸':'▾';return}
+  const n=row.dataset.t;if(!n){if(li.querySelector('ul')){li.classList.toggle('closed');const tw=row.querySelector('.tw');tw.textContent=li.classList.contains('closed')?'▸':'▾'}return}
+  document.querySelectorAll('.tree .on').forEach(x=>x.classList.remove('on'));row.classList.add('on');
+  const q=n==='fn'?'SELECT fn_hire_me();':`SELECT *\nFROM public.${n}${({career:'\nORDER BY started DESC',education:'\nORDER BY year_from'})[n]||''};`;
+  setSQL(q);exec();$('#side').classList.remove('open')});
+ document.querySelectorAll('.tree li.closed>div .tw').forEach(x=>x.textContent='▸');
+}
+// ---------- editor
+const ta=$('#sql'),hl=$('#hl'),gut=$('#gut');
+const KW='SELECT|FROM|WHERE|AND|OR|NOT|ORDER|BY|ASC|DESC|LIMIT|OFFSET|AS|ON|JOIN|LEFT|IN|IS|NULL|LIKE|ILIKE|ANY|COUNT|DISTINCT|EXPLAIN|ANALYZE|DROP|DELETE|UPDATE|INSERT|INTO|TABLE|TRUNCATE|ALTER|CREATE|GRANT|VALUES|SET|TRUE|FALSE|WITH|CASE|WHEN|THEN|ELSE|END|BEGIN|COMMIT|ROLLBACK';
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+function paint(){const v=ta.value;
+ hl.innerHTML=v.split(/(--[^\n]*|'(?:[^']|'')*'?)/).map(p=>p.startsWith('--')?`<span class="c">${esc(p)}</span>`:p.startsWith("'")?`<span class="s">${esc(p)}</span>`:
+  esc(p).replace(new RegExp(`\\b(${KW})\\b`,'gi'),'<span class="k">$1</span>').replace(/\b(\d+(?:\.\d+)?)\b/g,'<span class="n">$1</span>').replace(/\b([a-z_]+)(?=\()/gi,'<span class="f">$1</span>')).join('')+'\n';
+ gut.textContent=Array.from({length:v.split('\n').length},(_,i)=>i+1).join('\n');hl.scrollTop=ta.scrollTop;hl.scrollLeft=ta.scrollLeft;gut.scrollTop=ta.scrollTop}
+const setSQL=s=>{ta.value=s;paint()};
+ta.addEventListener('input',paint);ta.addEventListener('scroll',()=>{hl.scrollTop=ta.scrollTop;hl.scrollLeft=ta.scrollLeft;gut.scrollTop=ta.scrollTop});
+const pos=()=>{const b=ta.value.slice(0,ta.selectionStart).split('\n');$('#pos').textContent=`Ln ${b.length}, Col ${b[b.length-1].length+1}`};
+['keyup','click'].forEach(e=>ta.addEventListener(e,pos));
+ta.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();exec()}
+ if(e.key==='Tab'){e.preventDefault();const s=ta.selectionStart;ta.setRangeText('  ',s,ta.selectionEnd,'end');paint()}});
+// ---------- mini SQL
+class E extends Error{}
+const fmtv=v=>v==null?'NULL':Array.isArray(v)?'{'+v.join(',')+'}':String(v);
+function current(){const v=ta.value,s=ta.selectionStart,e=ta.selectionEnd;if(e>s)return v.slice(s,e);
+ const parts=v.split(';');let acc=0;for(const p of parts){if(s<=acc+p.length+1&&p.replace(/--[^\n]*/g,'').trim())return p;acc+=p.length+1}
+ return parts.filter(p=>p.replace(/--[^\n]*/g,'').trim()).pop()||''}
+function parseVal(s){s=s.trim();if(/^'.*'$/s.test(s))return s.slice(1,-1).replace(/''/g,"'");if(/^null$/i.test(s))return null;if(/^-?\d+(\.\d+)?$/.test(s))return +s;throw new E(`syntax error at or near "${s}"`)}
+function cond(c,tb){c=c.trim();let m;
+ if(m=c.match(/^(.+?)\s*=\s*any\s*\(\s*(\w+)\s*\)$/i)){const v=parseVal(m[1]),col=colOf(m[2],tb);return r=>(r[col]||[]).some(x=>String(x).toLowerCase()===String(v).toLowerCase())}
+ if(m=c.match(/^(\w+)\s+is\s+(not\s+)?null$/i)){const col=colOf(m[1],tb),neg=!!m[2];return r=>(r[col]==null)!==neg}
+ if(m=c.match(/^(\w+)\s+(not\s+)?(i?like)\s+(.+)$/i)){const col=colOf(m[1],tb),pat=String(parseVal(m[4])),neg=!!m[2],ci=m[3].toLowerCase()==='ilike';
+  const re=new RegExp('^'+pat.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/%/g,'.*').replace(/_/g,'.')+'$',ci?'is':'s');return r=>re.test(fmtv(r[col]))!==neg}
+ if(m=c.match(/^(\w+)\s*(=|<>|!=|>=|<=|>|<)\s*(.+)$/)){const col=colOf(m[1],tb),v=parseVal(m[3]),op=m[2];
+  return r=>{const a=r[col];if(a==null||v==null)return false;const y=typeof v==='number'?v:String(v),A=typeof v==='number'?+a:String(a);switch(op){case'=':return A==y;case'<>':case'!=':return A!=y;case'>':return A>y;case'<':return A<y;case'>=':return A>=y;case'<=':return A<=y}}}
+ throw new E(`syntax error at or near "${c.split(/\s+/)[0]}"`)}
+function colOf(c,tb){c=c.toLowerCase();if(!(c in tb.cols))throw new E(`column "${c}" does not exist`);return c}
+function query(sql){
+ let s=sql.replace(/--[^\n]*/g,' ').replace(/\s+/g,' ').trim().replace(/;$/,'').trim();if(!s)throw new E('empty query');
+ if(/^(drop|delete|update|insert|truncate|alter|create|grant)\b/i.test(s)){const w=s.split(' ')[0].toUpperCase();
+  throw new E(`permission denied: ${w} is not allowed for role "recruiter"\nHINT:  experience is append-only. Try: SELECT fn_hire_me();`)}
+ if(/^\\dt$/i.test(s)||/^show tables$/i.test(s))return{cols:['schema','name','type','rows'],rows:Object.keys(DB).map(k=>({schema:'public',name:k,type:DB[k].view?'view':'table',rows:DB[k].rows.length}))};
+ let m;
+ if(m=s.match(/^\\d\s+(\w+)$/i)){const tb=DB[m[1].toLowerCase()];if(!tb)throw new E(`relation "${m[1]}" does not exist`);return{cols:['column','type'],rows:Object.entries(tb.cols).map(([c,t])=>({column:c,type:t}))}}
+ if(/^select version\(\)$/i.test(s))return{cols:['version'],rows:[{version:'PostgreSQL 17 (gabyer.dev edition) — 17+ years of uptime'}]};
+ if(/^select (now|current_date)\(?\)?$/i.test(s)){const n=new Date();return{cols:['now'],rows:[{now:n.toISOString().slice(0,19).replace('T',' ')}]}}
+ if(/^select fn_hire_me\(\)$/i.test(s))return{cols:['fn_hire_me'],rows:[{fn_hire_me:{hire:true}}]};
+ let explain=false;if(m=s.match(/^explain(?: analyze)? (.+)$/i)){explain=true;s=m[1]}
+ m=s.match(/^select (distinct )?(.+?) from (?:public\.)?(\w+)(?: where (.+?))?(?: order by (\w+)(?: (asc|desc))?)?(?: limit (\d+))?(?: offset (\d+))?$/i);
+ if(!m){const w=s.split(' ')[0];if(!/^select$/i.test(w))throw new E(`syntax error at or near "${w}"`);throw new E(`syntax error: supported form is SELECT … FROM … [WHERE …] [ORDER BY …] [LIMIT n]`)}
+ const [,dist,sel,tn,where,ob,dir,lim,off]=m,tb=DB[tn.toLowerCase()];if(!tb)throw new E(`relation "${tn}" does not exist\nHINT:  try \\dt`);
+ let rows=tb.rows.slice();
+ if(where){const parts=where.split(/\s+and\s+/i).map(c=>cond(c,tb));rows=rows.filter(r=>parts.every(f=>f(r)))}
+ if(ob){const c=colOf(ob,tb),k=dir&&dir.toLowerCase()==='desc'?-1:1;rows.sort((a,b)=>{const x=a[c],y=b[c];if(x==null)return 1;if(y==null)return -1;return(x>y?1:x<y?-1:0)*k})}
+ if(explain){const n=rows.length;return{plan:[`${lim?'Limit  (cost=0.00..1.20 rows='+Math.min(n,+lim)+')\n  ->  ':''}${ob?'Sort  (cost=1.21..1.24 rows='+n+' width=96)\n        Sort Key: '+ob+(dir?' '+dir.toUpperCase():'')+'\n        ->  ':''}Seq Scan on ${tn} (cost=0.00..1.11 rows=${n} width=96)${where?'\n              Filter: ('+where+')':''}`,
+  `Planning Time: 0.04 ms`,`Execution Time: 0.${(n*7+13)%90+10} ms`,'','-- tiny table, seq scan is the right call. Index would not help here ;)'].join('\n')}}
+ if(off)rows=rows.slice(+off);if(lim)rows=rows.slice(0,+lim);
+ if(/^count\(\*\)$/i.test(sel.trim()))return{cols:['count'],rows:[{count:rows.length}],types:{count:'int8'}};
+ const cols=sel.trim()==='*'?Object.keys(tb.cols):sel.split(',').map(c=>colOf(c.trim(),tb));
+ let out=rows.map(r=>Object.fromEntries(cols.map(c=>[c,r[c]])));
+ if(dist){const seen=new Set();out=out.filter(r=>{const k=JSON.stringify(r);if(seen.has(k))return false;seen.add(k);return true})}
+ return{cols,rows:out,types:tb.cols,src:rows};
+}
+// ---------- results
+let last=null;
+function cell(v,ty){if(v==null)return'<td class="nul">[NULL]</td>';if(v&&v.hire)return`<td><a href="#" class="hire">✉ ${T('написать')}</a></td>`;
+ if(Array.isArray(v))return`<td class="arr" title="${esc(v.join(' · '))}">{${esc(v.join(', '))}}</td>`;
+ if(/^https?:/.test(v))return`<td><a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a></td>`;
+ return`<td class="${/int/.test(ty||'')?'num':''}" title="${esc(String(v))}">${esc(String(v))}</td>`}
+function show(r,ms){
+ $('#rec').classList.remove('on');last=r;
+ $('#gw').innerHTML=`<table class="grid"><thead><tr><th class="rn"></th>${r.cols.map(c=>`<th>${c}<small>${(r.types&&r.types[c])||'text'}</small></th>`).join('')}</tr></thead><tbody>${r.rows.map((x,i)=>`<tr data-i="${i}"><td class="rn">${i+1}</td>${r.cols.map(c=>cell(x[c],r.types&&r.types[c])).join('')}</tr>`).join('')}</tbody></table>`;
+ tabTo('grid');$('#meta').textContent=`${r.rows.length} row${r.rows.length===1?'':'s'} · ${ms} ms`;$('#st').textContent=`${r.rows.length} row(s) fetched in ${ms} ms`}
+function record(i){const r=last.src?last.src[i]:last.rows[i];if(!r)return;const rec=$('#rec');
+ rec.innerHTML=`<h5><span>Record ${i+1}</span><button class="x" aria-label="close">✕</button></h5>`+Object.entries(r).map(([k,v])=>`<dl class="kv"><dt>${k}</dt><dd>${v==null?'<i style="color:var(--null)">NULL</i>':Array.isArray(v)?(k==='stack'?esc(v.join(' · ')):'<ul>'+v.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'):(/^https?:/.test(v)?`<a href="${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a>`:esc(String(v)))}</dd></dl>`).join('');
+ rec.classList.add('on')}
+$('#gw').addEventListener('click',e=>{const h=e.target.closest('.hire');if(h){e.preventDefault();location.href='mailto:'+'gyermekbayev'+'@'+'gmail.com';return}
+ if(e.target.closest('a'))return;const tr=e.target.closest('tbody tr');if(!tr)return;document.querySelectorAll('.grid tr.on').forEach(x=>x.classList.remove('on'));tr.classList.add('on');record(+tr.dataset.i)});
+$('#rec').addEventListener('click',e=>{if(e.target.closest('.x'))$('#rec').classList.remove('on')});
+const out=$('#out');const log=(h,cls)=>{out.innerHTML+=`<div class="${cls||''}">${h}</div>`;out.scrollTop=1e9};
+function tabTo(p){document.querySelectorAll('.rtabs .tab').forEach(t=>t.classList.toggle('on',t.dataset.p===p));document.querySelectorAll('.pane').forEach(x=>x.classList.toggle('on',x.id==='p-'+p))}
+document.querySelectorAll('.rtabs .tab').forEach(t=>t.addEventListener('click',()=>tabTo(t.dataset.p)));
+function exec(force){if(!ready)return;const q=(force||current()).trim();const t0=performance.now();const ts=new Date().toTimeString().slice(0,8);
+ try{const r=query(q);const ms=Math.max(.1,performance.now()-t0).toFixed(1);
+  if(r.plan){out.innerHTML='';log(`<span class="m">[${ts}]</span> ${esc(q)}`);log(esc(r.plan));tabTo('out');$('#meta').textContent='EXPLAIN';$('#st').textContent='Plan ready';return}
+  show(r,ms);log(`<span class="m">[${ts}]</span> ${esc(q.replace(/--[^\n]*/g,'').replace(/\s+/g,' ').trim())} <span class="m">— ${r.rows.length} row(s), ${ms} ms</span>`)}
+ catch(e){log(`<span class="m">[${ts}]</span> ${esc(q.replace(/\s+/g,' '))}`);log('ERROR:  '+esc(e.message||String(e)),'e');tabTo('out');$('#meta').textContent='error';$('#st').textContent='Query failed'}}
+$('#run').addEventListener('click',()=>exec());
+$('#explain').addEventListener('click',()=>{const q=current().trim();exec(/^explain/i.test(q)?q:'EXPLAIN ANALYZE '+q)});
+// ---------- examples, theme, mobile
+const EX=[['Карьера по годам',"SELECT company, position, started, ended\nFROM career\nORDER BY started DESC;"],
+ ['Где был PostgreSQL',"SELECT company, started, ended\nFROM career\nWHERE 'PostgreSQL' = ANY(stack)\nORDER BY started;"],
+ ['Текущая работа',"SELECT company, position, achievements\nFROM career\nWHERE ended IS NULL;"],
+ ['Образование',"SELECT * FROM education ORDER BY year_from;"],
+ ['Навыки: базы данных',"SELECT skill FROM skills WHERE id <= 4;"],
+ ['Свои проекты.',"SELECT name, description, url FROM projects;"],
+ ['Коротко в цифрах',"SELECT * FROM v_summary;"],
+ ['Список таблиц','\\dt'],
+ ['План запроса',"EXPLAIN ANALYZE SELECT * FROM career ORDER BY started DESC;"],
+ ['Попробуй удалить опыт','DROP TABLE career;'],
+ ['Связаться','SELECT fn_hire_me();']];
+$('#ex').innerHTML='<option value="">Examples…</option>'+EX.map(([n],i)=>`<option value="${i}">${esc(T(n))}</option>`).join('');
+$('#ex').addEventListener('change',e=>{const i=e.target.value;if(i==='')return;setSQL(EX[i][1]);exec(EX[i][1]);e.target.value=''});
+const th=$('#theme');const setTh=v=>{document.body.className=v;th.value=v;try{localStorage.setItem('cvsql-theme',v)}catch(_){}};
+th.addEventListener('change',()=>setTh(th.value));try{const v=localStorage.getItem('cvsql-theme');if(v)setTh(v)}catch(_){}
+$('#tgl').addEventListener('click',()=>$('#side').classList.toggle('open'));
+// ---------- boot
+const intro=`-- ${T('Резюме — Габдулла Ермекбаев · GabYer')}\n-- Data Engineer · Database Developer · Astana\n-- ${T('Ctrl+Enter или Run. Таблицы слева, готовые запросы в Examples.')}\n\nSELECT company, position, started, ended\nFROM career\nORDER BY started DESC;`;
+load().then(()=>{tree();log('<span class="m">-- connected to gabyer@cv (read-only, role recruiter)</span>');
+ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(RM){setSQL(intro);exec();return}
+ let i=0;const tick=()=>{i=Math.min(intro.length,i+3);setSQL(intro.slice(0,i));if(i<intro.length)setTimeout(tick,12);else exec()};tick();
+}).catch(e=>{log('ERROR:  could not load /cv/: '+esc(String(e)),'e');tabTo('out')});
+paint();
+})();
+</script>
+</body></html>
