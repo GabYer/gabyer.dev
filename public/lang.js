@@ -122,6 +122,7 @@ const D={
 "cv.sql — gabyer@cv [localhost:5432] — Ермекбаев Габдулла":["cv.sql — gabyer@cv [localhost:5432] — Yermekbayev Gabdulla","cv.sql — gabyer@cv [localhost:5432] — Ермекбаев Габдулла"],
 "Резюме Габдуллы Ермекбаева в виде SQL-клиента: дерево объектов, редактор запросов и таблицы с опытом.":["Gabdulla Yermekbayev's CV as a SQL client: object tree, query editor and tables with experience.","Габдулла Ермекбаевтың түйіндемесі SQL-клиент түрінде: объектілер ағашы, сұрау редакторы және тәжірибе кестелері."],
 "Открыть резюме как SQL-клиент":["Open the CV as a SQL client","Түйіндемені SQL-клиент ретінде ашу"],
+"Темы по мотивам этих клиентов, не официальные продукты.":["Themes inspired by these clients, not official products.","Бұл клиенттердің желісімен жасалған тақырыптар, ресми өнімдер емес."],
 // station labels / short names
 "КазНТУ":["KazNTU","ҚазҰТУ"],"университет":["university","университет"],
 "МАБ":["IAB","ХБА"],"второе высшее":["second degree","екінші жоғары білім"],
